@@ -39,12 +39,16 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// ...
 var app = builder.Build();
+
+// Sacar Swagger de la condición de desarrollo
+app.UseSwagger();
+app.UseSwaggerUI(); 
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    // Este bloque ahora está vacío, o solo tiene lógica de desarrollo.
 }
 
 //app.UseHttpsRedirection();
@@ -53,6 +57,7 @@ if (!app.Environment.IsProduction())
     // Solo se ejecuta en Desarrollo. En Render (Producción) se ignora.
     app.UseHttpsRedirection();
 }
+
 app.UseCors("myApp");
 app.UseAuthorization();
 app.MapControllers();
