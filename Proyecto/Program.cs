@@ -46,7 +46,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
+if (!app.Environment.IsProduction())
+{
+    // Solo se ejecuta en Desarrollo. En Render (Producción) se ignora.
+    app.UseHttpsRedirection();
+}
 app.UseCors("myApp");
 app.UseAuthorization();
 app.MapControllers();
