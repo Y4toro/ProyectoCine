@@ -1,0 +1,19 @@
+services:
+  # Define tu API como un Web Service
+  - type: web
+    name: proyectocine-api
+    # URL al directorio que contiene el Dockerfile
+    rootDir: Proyecto 
+    # Le dice a Render que use el Dockerfile en el rootDir
+    dockerContext: .
+    dockerfilePath: Dockerfile 
+    # Plan gratuito
+    plan: free 
+    # Puerto de ASP.NET Core y variables de entorno
+    envVars:
+      # Render mapeará su puerto ($PORT) a este puerto interno
+      - key: PORT
+        value: 80
+      # Cadena de conexión a Supabase (obtenida de la imagen )
+      - key: ConnectionStrings__DefaultConnection
+        value: postgresql://postgres:[kDXqyGX9ymPnMM78]@[db.xfcgsyggqlvpfjwuocl.supabase.co:5432/postgres]
