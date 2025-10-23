@@ -10,11 +10,11 @@ AppContext.SetSwitch("System.Net.Sockets.UseIPv6", false);
 var connectionString = builder.Configuration.GetConnectionString("Database");
 builder.Services.AddDbContext<Database>(options => options.UseNpgsql(connectionString));
 
-//builder.Services.AddSingleton<CloudinaryService>(sp =>
-//{
-//    var config = sp.GetRequiredService<IConfiguration>();
-//    return new CloudinaryService(config);
-//});
+builder.Services.AddSingleton<CloudinaryService>(sp =>
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+    return new CloudinaryService(config);
+});
 
 
 // Limitar tamaño de archivos
