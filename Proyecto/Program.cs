@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http.Features;
 
 var builder = WebApplication.CreateBuilder(args);
 
+AppContext.SetSwitch("System.Net.Sockets.UseIPv6", false);
 // Base de datos
 var connectionString = builder.Configuration.GetConnectionString("Database");
 builder.Services.AddDbContext<Database>(options => options.UseNpgsql(connectionString));
