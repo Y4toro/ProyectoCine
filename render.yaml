@@ -19,5 +19,5 @@ services:
         value: 8080
       # Cadena de conexión a Supabase (usando el formato key:value simple)
       - key: ConnectionStrings__DefaultConnection
-        value: 'postgresql://postgres.xfcgsvggmlvpvfjwuoel:[kDXqyGX9ymPnMM78]@aws-1-us-east-1.pooler.supabase.com:5432/postgres'
+        value: 'postgresql://postgres.xfcgsvggmlvpvfjwuoel:kDXqyGX9ymPnMM78@aws-1-us-east-1.pooler.supabase.com:5432/postgres'
               
