@@ -19,4 +19,5 @@ services:
         value: 80
       # Cadena de conexión a Supabase (usando el formato key:value simple)
       - key: ConnectionStrings__DefaultConnection
-        value: postgresql://postgres:[kDXqyGX9ymPnMM78]@[db.xfcgsyggqlvpfjwuocl.supabase.co:5432/postgres]
+        value: 'postgresql://postgres:[kDXqyGX9ymPnMM78]@db.xfcgsyggqlvpfjwuocl.supabase.co:5432/postgres'
+              
